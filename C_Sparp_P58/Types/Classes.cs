@@ -21,17 +21,54 @@ namespace C_Sharp_P58.Types
 
         public int Y {
             get => -y;
-            set
-            {
+            set{
                 _y = value;
+                Console.WriteLine($"Зафіксована зміна Y = {value}");
             }
+        }
 
+
+        public int A { get; private set; }
+
+
+        public int B { get=> 10; }
+
+        public int C { get; init; }
+
+        public String TypeName { get => this.GetType().Name; }
+
+        //
+        public Classes()
+        {
+            A = 10;
+        }
+
+        public Classes(int a)
+        {
+            A = a;
+        }
+
+        private Classes(int a, int c)
+        {
+            A = a;
+            C = c;
         }
 
         public void Demo() // доступний з  усіх класів (для методів - Ок)
         {
             Console.WriteLine("Типи даних. Класи");
+            Y = 10;
+            Console.WriteLine(Y);
+
+            Console.WriteLine("Type of object: " + TypeName);
+
         }
+
+        class SubClass
+        {
+            public int Sub { get; set; }
+        }
+
 
     }
 }
