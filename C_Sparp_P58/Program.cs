@@ -25,8 +25,79 @@ namespace C_Sharp_P58            // простори імен групують �
             // new Types.Pract1().Start();
             new Intro.Exceptions().Run();
         }
+
+        // ЗАВДАННЯ 8 ТА 9
+        static void RunCommandLine(string[] args)
+        {
+            // ЗАВДАННЯ 8
+            if (args.Length == 2 &&
+                int.TryParse(args[1], out int shift))
+            {
+                string text = args[0];
+
+                shift = ((shift % 26) + 26) % 26;
+
+                StringBuilder result = new StringBuilder();
+
+                foreach (char c in text)
+                {
+                    if (c >= 'a' && c <= 'z')
+                    {
+                        result.Append(
+                            (char)('a' + (c - 'a' + shift) % 26));
+                    }
+                    else if (c >= 'A' && c <= 'Z')
+                    {
+                        result.Append(
+                            (char)('A' + (c - 'A' + shift) % 26));
+                    }
+                    else
+                    {
+                        result.Append(c);
+                    }
+                }
+
+                Console.WriteLine("Зашифрований текст:");
+                Console.WriteLine(result.ToString());
+            }
+
+            // ЗАВДАННЯ 9
+            else if (args.Length == 3 &&
+                int.TryParse(args[0], out int rows) &&
+                int.TryParse(args[1], out int cols) &&
+                double.TryParse(args[2], out double number))
+            {
+                if (rows <= 0 || cols <= 0)
+                {
+                    Console.WriteLine("Розміри повинні бути додатними!");
+                    return;
+                }
+
+                Random rnd = new Random();
+
+                Console.WriteLine("Результат множення матриці:");
+
+                for (int i = 0; i < rows; i++)
+                {
+                    for (int j = 0; j < cols; j++)
+                    {
+                        int value = rnd.Next(-100, 101);
+
+                        Console.Write($"{value * number,10:F2}");
+                    }
+
+                    Console.WriteLine();
+                }
+            }
+            else
+            {
+                Console.WriteLine("Невірні аргументи командного рядка!");
+            }
+        }
     }
 }
+    
+
 /* 
 Платформа Microsoft .NET та мова програмування C#
 C# (C-Sharp) - мова 4 покоління (4GL), що базується на платформі .NET
