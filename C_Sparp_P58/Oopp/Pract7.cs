@@ -30,27 +30,27 @@ namespace C_Sharp_P58.Oopp
                 Console.WriteLine("Object does not implement IOutput");
             }
 
-            if (arr is ISort srt)
-            {
+            //if (arr is ISort srt)
+            //{
                 
-            char key = Console.ReadKey().KeyChar;
-                switch (srt)
-                {
-                    case '1':
-                        srt.SortAsc();
-                        break;
-                    case '2':
-                        srt.SortDesc();
-                        break;
-                }
+            //char key = Console.ReadKey().KeyChar;
+            //    switch (srt)
+            //    {
+            //        case '1':
+        //    //            srt.SortAsc();
+        //    //            break;
+        //    //        case '2':
+        //    //            srt.SortDesc();
+        //    //            break;
+        //        }
                    
             
                 
-                 srt.SortDesc();
-                arr.Show("-- DESC--");
-                Console.WriteLine();
-            }
-        }
+        //         srt.SortDesc();
+        //        arr.Show("-- DESC--");
+        //        Console.WriteLine();
+        //    }
+        //}
 
 
 
