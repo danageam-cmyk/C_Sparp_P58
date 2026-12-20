@@ -21,26 +21,27 @@ namespace C_Sharp_P58.Generics
         }
         public T Peek() => stack.Last();
     }
-
+ 
     internal class Queue<T>
-    {
-        private List<T> queue = [];
-
-        public int Count { get => queue.Count; }
-
-        public void Enqueue(T element) { queue.Add(element); }
-
-        public T? Dequeue()
         {
-            if (Count == 0) throw new InvalidOperationException("Dequeuing empty queue");
-            T first = queue.First();
-            queue.Remove(first);
-            return first;
-        }
+            private List<T> queue = [];
 
-        public T Peek() => queue.First();
+            public int Count { get => queue.Count; }
+
+            public void Enqueue(T element) { queue.Add(element); }
+
+            public T? Dequeue()
+            {
+                if (Count == 0) throw new InvalidOperationException("Dequeuing empty queue");
+                T first = queue.First();
+                queue.Remove(first);
+                return first;
+            }
+
+            public T Peek() => queue.First();
+        }
     }
-}
+
 
 
 

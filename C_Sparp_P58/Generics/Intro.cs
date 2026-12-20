@@ -6,7 +6,7 @@ using System.Threading.Channels;
 namespace C_Sharp_P58.Generics
 {
     internal class Intro
-    {
+    { 
         public void Run()
         {
             Console.WriteLine("Generic - Узагальнене програмування");
@@ -76,7 +76,7 @@ namespace C_Sharp_P58.Generics
             return s;
         }
 
-
+        
 
     }
 }
